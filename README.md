@@ -131,7 +131,7 @@ Bugs found and fixed during development:
 - "Search sends a request on every keystroke" now, and delete that line after you finish the delay task.
 ## Screenshots
 
-_Add your own screenshots here, for example `docs/home.png` and `docs/admin.png`:_
+
 
 ![Home page](docs/home.png)
 
