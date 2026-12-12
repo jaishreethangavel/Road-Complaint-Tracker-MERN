@@ -5,6 +5,11 @@
 const mongoose = require("mongoose");
 const { Complaint } = require("../models/Complaint");
 
+// Escape special regex characters so user input like ( or [ cannot crash the server.
+function escapeRegExp(string) {
+  return string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 // Fields a user is allowed to set. Anything else in the body is ignored,
 // so nobody can sneak in a "status" when creating a complaint.
 function pickNewComplaintFields(body) {
@@ -29,12 +34,29 @@ async function createComplaint(req, res, next) {
   }
 }
 
-// GET /api/complaints?status=open&category=pothole
+// GET /api/complaints?status=open&category=pothole&search=foo
 async function listComplaints(req, res, next) {
   try {
     const filter = {};
     if (req.query.status) filter.status = req.query.status;
     if (req.query.category) filter.category = req.query.category;
+    let search = req.query.search;
+
+    // Ignore search unless it is a single string (repeated ?search= makes it an array).
+    if (typeof search === "string") {
+      search = search.trim();
+    } else {
+      search = "";
+    }
+
+    // Search across title and description, case-insensitive, safe for special chars.
+    if (search) {
+      const re = new RegExp(`(${escapeRegExp(search)})`, "i");
+      filter.$or = [
+        { title: { $regex: re } },
+        { description: { $regex: re } },
+      ];
+    }
 
     // Newest complaints first.
     const complaints = await Complaint.find(filter).sort({ createdAt: -1 });

@@ -26,6 +26,17 @@ function FilterBar({ filters, onChange }) {
           {CATEGORIES.map((category) => <option key={category} value={category}>{category}</option>)}
         </select>
       </label>
+
+      <label>
+        Search title or description
+        <input
+          name="search"
+          type="text"
+          value={filters.search || ""}
+          placeholder="Search…"
+          onChange={handleChange}
+        />
+      </label>
     </div>
   );
 }

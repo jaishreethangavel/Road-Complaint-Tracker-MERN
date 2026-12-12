@@ -27,6 +27,7 @@ export function fetchComplaints(filters = {}) {
   const params = new URLSearchParams();
   if (filters.status) params.set("status", filters.status);
   if (filters.category) params.set("category", filters.category);
+  if (filters.search) params.set("search", filters.search);
   return sendRequest(`${BASE_URL}?${params.toString()}`);
 }
 
