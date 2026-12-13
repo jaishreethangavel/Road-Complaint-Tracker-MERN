@@ -128,7 +128,7 @@ Bugs found and fixed during development:
 - Complaints cannot be edited after submission.
 - The map needs internet access for OpenStreetMap tiles.
 - No rate limiting, so spam submissions are possible.
-- "Search sends a request on every keystroke" now, and delete that line after you finish the delay task.
+-- The search waits 300 ms after typing stops, so there is a short delay before the list updates, and the list may reload once more when the page first opens.
 ## Screenshots
 
 
@@ -160,6 +160,12 @@ I used the Code0 VS Code extension while building this project. In general,  I u
 - **How it helped:** It added 7 tests and fixed test data that broke the 10-character description rule.
 - **What I verified myself:** I read each test, noticed that one test expected a match that couldn't exist, and asked Code0 for a real test using `(` and `[` after it first weakened it. I ran `npm test` myself.
 - **Outcome:** 22 tests pass (15 original and 7 new).
+
+**3. Delay the search request while typing**
+- **What I asked Code0:** Make the search box send a request only after I stop typing for 300 ms, while the Status and Category dropdowns still update the list immediately.
+- **How it helped:** It changed `FilterBar.jsx` to keep the typed text in local state and report it to `App.jsx` after a short timer (`useEffect` with `setTimeout` and `clearTimeout`).
+- **What I verified myself:** Code0 needed four attempts, and I found the problem in each one by reading the diff before allowing it. The first version called the API from `FilterBar`, so requests still fired on every keystroke and an extra one was added. The second still passed every keystroke to `onChange`, and had a `useEffect` that would have looped forever. The third kept `filters` in the dependency list of the `useEffect`, which would have sent a request every 300 ms. I explained each problem and asked for a fix, and the fourth version used `[searchText]` only. I then checked it in the browser's Network tab: typing `school` at normal speed sent [3] requests instead of [6], [typing it in one quick burst sent 1], and no requests repeated while the page was idle. [I also ran `npm test` and all tests passed.]
+- **Outcome:** The search sends far fewer requests while typing, and the dropdown filters still update immediately.
 
 
 
