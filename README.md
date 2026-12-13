@@ -2,7 +2,6 @@
 
 A full-stack web app where citizens report road problems (potholes, broken streetlights, drainage issues) by marking the exact location on a map, and an admin tracks each complaint until it is resolved.
 
-> Built for the Frigga Cloud Software Developer Intern practical challenge.
 
 ## Problem it solves
 
@@ -73,8 +72,9 @@ road-complaint-tracker/
 You need Node.js 18+ and MongoDB (local install, or a free MongoDB Atlas connection string).
 
 ```bash
-git clone <your-repo-url>
-cd road-complaint-tracker
+git clone https://github.com/jaishreethangavel/Road-Complaint-Tracker-MERN.git
+cd Road-Complaint-Tracker-MERN
+
 
 # Backend
 cd server
@@ -128,7 +128,7 @@ Bugs found and fixed during development:
 - Complaints cannot be edited after submission.
 - The map needs internet access for OpenStreetMap tiles.
 - No rate limiting, so spam submissions are possible.
--- The search waits 300 ms after typing stops, so there is a short delay before the list updates, and the list may reload once more when the page first opens.
+- The search waits 300 ms after typing stops, so there is a short delay before the list updates, and the list may reload once more when the page first opens.
 ## Screenshots
 
 
