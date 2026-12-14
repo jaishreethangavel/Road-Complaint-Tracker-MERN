@@ -131,9 +131,11 @@ Bugs found and fixed during development:
 - The search waits 300 ms after typing stops, so there is a short delay before the list updates, and the list may reload once more when the page first opens.
 ## Screenshots
 
-
-
 ![Home page](docs/home.png)
+
+![Admin mode](docs/admin.png)
+
+![Search results](docs/homee.png)
 
 ## AI development experience (Code0)
  Task: Add a search box to the complaints list
